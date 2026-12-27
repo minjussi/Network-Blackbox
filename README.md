@@ -1,10 +1,10 @@
-# Network-Diagnostics
+# Network-Blackbox
 
 ## 1. Project Overview
 
 본 프로젝트는 소프트웨어공학 프로세스를 적용한 네트워크 통신 진단 및 프로토콜 검증 소프트웨어 개발 프로젝트이다.
 
-이기종 네트워크 환경에서 통신 상태를 모니터링하고, 장애 발생 전후의 네트워크 및 시스템 정보를 수집·분석하여 통신 장애의 원인 규명을 지원하는 Linux 기반 소프트웨어 개발을 목표로 한다.
+네트워크 통신 상태를 모니터링하고, 장애 발생 전후의 네트워크 및 시스템 정보를 수집·분석하여 통신 장애의 의심 구간 추정을 지원하는 Linux 기반 소프트웨어 개발을 목표로 한다.
 
 ## 2. Background and Motivation
 
@@ -18,7 +18,7 @@
 
 ## 3. Project Objectives
 
-- 실시간 네트워크 패킷 수집 및 프로토콜 분석
+- 실시간 네트워크 패킷 수집 및 프로토콜 헤더 검증
 - 네트워크 및 시스템 상태 모니터링
 - 통신 장애 탐지 및 장애 유형 분류
 - 장애 발생 전후의 통신 기록 보존
@@ -65,11 +65,10 @@
 | Protocol Validation | 프로토콜 헤더 및 기본적인 유효성 검증 |
 | Network Monitoring | 인터페이스, 라우팅 및 연결 상태 수집 |
 | Performance Monitoring | RTT 및 패킷 손실률 측정 |
-| Fault Detection | 통신 장애 및 성능 저하 탐지 |
-| Fault Classification | 수집된 정보에 기반한 장애 유형 분류 및 원인 추정 |
-| Event Correlation | 시스템 로그와 네트워크 이벤트의 시간 기반 연관 분석 |
-| Event Recording | 장애 발생 전후의 통신 기록 보존 |
-| Diagnostic Reporting | 장애 진단 결과 및 이벤트 이력 출력 |
+| Fault Detection | 링크 끊김, 응답 없음, 손실 증가 탐지 |
+| Fault Classification | 측정값에 기반한 장애 유형 분류 및 의심 구간 추정 |
+| Event Recording | 장애 발생 전후의 패킷을 pcap 파일로 보존 |
+| Diagnostic Reporting | 장애 유형, 의심 구간 및 근거 수치를 보고서로 출력 |
 
 ## 6. Development Environment
 
@@ -80,22 +79,20 @@
 | Packet Capture | libpcap |
 | Build System | CMake |
 | Version Control | Git / GitHub |
-| Test Framework | TBD |
-| Network Test Environment | TBD |
+| Test Framework | GoogleTest |
+| Network Test Environment | Linux network namespace, tc netem |
 
 ## 7. Development Process
 
 본 프로젝트는 요구사항 분석, 소프트웨어 설계, 구현, 시험 및 검증이 상호 연계되는 소프트웨어 개발 프로세스를 적용한다.
 
-V-Model을 참고하여 개발 단계별 산출물과 검증 절차를 정의하고, 핵심 모듈 구현에는 Test-Driven Development(TDD) 방법론을 적용한다.
+V-Model을 참고하여 개발 단계별 산출물과 검증 절차를 정의하고, 핵심 모듈인 링 버퍼, 장애 탐지 및 구간 추정 구현에는 Test-Driven Development(TDD) 방법론을 적용한다.
 
-- Software Development Plan
-- Software Requirements Specification
-- Software Design Description
-- Requirements Traceability Matrix
-- Software Test Plan
-- Software Test Description
-- Software Test Report
+- 개발 계획서(Software Development Plan)
+- 요구사항 명세서(Software Requirements Specification)
+- 설계 명세서(Software Design Description)
+- 시험 계획서(Software Test Plan∙Software Test Description)
+- 시험 결과서(Software Test Report)
 
 개발 과정에서 발생하는 요구사항 및 설계 변경 사항은 Git과 GitHub를 활용하여 관리한다.
 
@@ -106,7 +103,7 @@ V-Model을 참고하여 개발 단계별 산출물과 검증 절차를 정의하
 - 시스템 시험(System Testing)
 - 요구사항 기반 검증(Requirements-based Verification)
 - 네트워크 장애 모의시험(Fault Injection Testing)
-- 성능 및 자원 사용량 평가(Performance Testing)
+- 패킷 누락률 및 메모리 사용량 평가(Performance Testing)
 
 ## 9. Future Work
 
