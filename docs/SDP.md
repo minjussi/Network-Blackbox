@@ -61,7 +61,7 @@ v1.0을 완료한 뒤 같은 기능을 Raspberry Pi(ARM Linux)에서 실행하�
 | 구분 | 내용 |
 |---|---|
 | 운영체제 | Linux (이식 단계: Raspberry Pi의 ARM Linux) |
-| 언어 | C++17 |
+| 언어 | C/C++ |
 | 패킷 수집 | libpcap |
 | 빌드 | CMake |
 | 단위 시험 | GoogleTest |
