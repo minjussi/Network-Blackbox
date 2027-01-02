@@ -1,0 +1,25 @@
+# 작업 지시서
+name: CI
+
+# main에 새 커밋이 올라오면 실행
+on:
+  push:
+    branches: [main]
+  # PR을 만들거나 PR에 커밋을 더 올리면 실행
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install libpcap
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libpcap-dev
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_COMPILE_WARNING_AS_ERROR=ON
+      - name: Build
+        run: cmake --build build
+      - name: Test
+        run: ctest --test-dir build
